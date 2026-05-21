@@ -1,0 +1,50 @@
+OLD DESIGN - Conventional Flip-Flop (Baseline)
+==============================================
+Cell: Positive_edge_Flipflop{sch} from library inverter
+Date: Sun Jan 25 13:30:43 2026
+
+PROJECT COMPARISON TABLE METRICS (6 required):
+----------------------------------------------
+1. Clock Power:        10.09 mW (= Total Power)
+2. Total Dynamic Power: 10.09 mW
+3. Area:               _______ µm² (from layout if available)
+4. Setup Time:         _______ ps (needs sweep simulation)
+5. Hold Time:          _______ ps (needs sweep simulation)
+6. Clk-to-Q Delay:     25.5 ns (rise), 25.47 ns (fall)
+
+EXTRACTED FROM SPICE LOG (Schematic_OldDesign_Simulation_Result.jpg):
+---------------------------------------------------------------------
+clk2q_rise:   -2.55e-008 = 25.5 ns
+clk2q_fall:   -2.54748e-008 = 25.47 ns
+avg_current:  -0.00403546 = 4.035 mA
+avg_power:    -0.0100886 = 10.09 mW
+
+SIMULATION INFO:
+----------------
+tnom = 27°C
+temp = 27°C
+method = modified trap
+matrix size = 151
+tranpoints = 1531
+Total elapsed time: 0.393 seconds
+
+WARNINGS:
+---------
+- Node Q is floating (normal for FF initialization)
+- Less than two connections to node Q (used by CLOAD)
+
+SIMULATION SETUP:
+-----------------
+VDD:          1.0 V
+Cload:        50 fF
+CLK:          PULSE(0, 2.5V, 5ns delay, 1ns rise/fall, 10ns high, 20ns period)
+Data:         PULSE(0, 2.5V, 15ns delay, 1ns rise/fall, 20ns high, 40ns period)
+Analysis:     .tran 0 60n 0 0.05n
+Measure:      avg_current AVG I(VDD) FROM=2.5n TO=7.5n
+Model:        32nm_LP.pm
+
+WAVEFORM NOTES (from Schematic_OldDesign_PowerUSG.jpg):
+-------------------------------------------------------
+- V(clk): 0-2.4V, 20ns period (green)
+- V(d): 0-2.4V, 40ns period (blue)
+- V(o): -0.3V to 2.1V swing (red) - output follows data on clock edge

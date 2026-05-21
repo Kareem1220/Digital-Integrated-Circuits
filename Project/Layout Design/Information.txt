@@ -1,0 +1,53 @@
+LAYOUT DESIGN - Post-Layout CCFF
+=================================
+Cell: Single_Ended{lay} from library CCFF
+Date: Mon Jan 26 22:56:54 2026
+
+PROJECT COMPARISON TABLE METRICS (6 required):
+----------------------------------------------
+1. Clock Power:        1.434 µW (= Total Power, clock-dominated)
+2. Total Dynamic Power: 1.434 µW
+3. Area:               _______ µm² (measure from Electric)
+4. Setup Time:         _______ ps (needs sweep simulation)
+5. Hold Time:          _______ ps (needs sweep simulation)
+6. Clk-to-Q Delay:     25.5 ns (rise), 25.1 ns (fall)
+
+EXTRACTED FROM SPICE LOG (Layout_Simulation_Result.png):
+--------------------------------------------------------
+clk2q_rise:   -2.55e-008 = 25.5 ns
+clk2q_fall:   -2.51171e-008 = 25.1 ns
+avg_current:  -1.43419e-006 = 1.434 µA
+avg_power:    -1.43419e-006 = 1.434 µW (VDD × I_avg = 1V × 1.434µA)
+
+SIMULATION INFO:
+----------------
+tnom = 27°C
+temp = 27°C
+method = modified trap
+matrix size = 144
+tranpoints = 1389
+Total elapsed time: 0.257 seconds
+
+SIMULATION SETUP:
+-----------------
+VDD:          1.0 V (+ VDD_1 through VDD_10 all at 1V)
+Cload:        50 fF
+CLK:          PULSE(0, 2.5V, 5ns delay, 1ns rise/fall, 10ns high, 20ns period)
+Data:         PULSE(0, 2.5V, 15ns delay, 1ns rise/fall, 20ns high, 40ns period)
+Analysis:     .tran 0 60n 0 0.05n
+Measure:      avg_current AVG I(VDD) FROM=2.5n TO=59n
+Model:        32nm_LP.pm
+Parasitics:   Extracted from layout
+
+AREA (from Layout_Design.png):
+------------------------------
+Width:  _______ µm (measure in Electric: Window → Outline)
+Height: _______ µm
+Area:   _______ µm²
+
+WAVEFORM NOTES (from V(q) and V(qb) plot):
+------------------------------------------
+- V(q) swings between ~0.8V and ~1.2V
+- V(qb) swings between ~0.3V and ~0.5V
+- Simulation time: 0-60ns
+- Output follows data on clock edges

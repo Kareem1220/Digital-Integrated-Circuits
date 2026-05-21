@@ -1,0 +1,59 @@
+NEW DESIGN - Proposed CCFF (Pre-Layout)
+=======================================
+Cell: Single_Ended{sch} from library CCFF
+Date: Sun Jan 25 20:29:04 2026
+
+PROJECT COMPARISON TABLE METRICS (6 required):
+----------------------------------------------
+1. Clock Power:        3.64 µW (= Total Power, clock-dominated)
+2. Total Dynamic Power: 3.64 µW
+3. Area:               _______ µm² (from layout)
+4. Setup Time:         _______ ps (needs sweep simulation)
+5. Hold Time:          _______ ps (needs sweep simulation)
+6. Clk-to-Q Delay:     25.5 ns (rise), 20.35 ns (fall)
+
+EXTRACTED FROM SPICE LOG (Schematic_NewDesign_Simulation_Result.png):
+---------------------------------------------------------------------
+clk2q_rise:   -2.55e-008 = 25.5 ns
+clk2q_fall:   -2.03456e-008 = 20.35 ns  ← FASTER than rise!
+avg_current:  -3.63958e-006 = 3.64 µA
+avg_power:    -3.63958e-006 = 3.64 µW
+
+SIMULATION INFO:
+----------------
+tnom = 27°C
+temp = 27°C
+method = modified trap
+matrix size = 123
+tranpoints = 1358
+Total elapsed time: 0.210 seconds
+
+SIMULATION SETUP (from Schematic_Code.png):
+-------------------------------------------
+VDD:          1.0 V
+Cload:        50 fF
+CLK:          PULSE(0, 2.5V, t0=5ns, 1ns rise/fall, 10ns high, 20ns period)
+Data:         PULSE(0, 2.5V, t0+10n=15ns, 1ns rise/fall, 20ns high, 40ns period)
+Measure:      avg_current AVG I(VDD) FROM=2.5n TO=7.5n
+Analysis:     .tran 0 60n 0 0.05n UIC
+Model:        32nm_LP.pm
+
+TRANSISTOR SIZING (from JELIB):
+-------------------------------
+NMOS: W=380nm, L=2nm (W/L=190)
+PMOS: W=570nm, L=2nm (W/L=285)
+
+SCHEMATIC ARCHITECTURE:
+-----------------------
+- NOR gate: Conditional capture logic (blocks clock when D=Q)
+- Inverters: Signal conditioning and buffering
+- Transmission gates: NMOS+PMOS pairs for master/slave latches
+- Inputs: CLK (left), D (bottom-left)
+- Outputs: Q (bottom-center), QB (right)
+
+WAVEFORM NOTES (from Schematic_NewDesign_PowerUSG.png):
+-------------------------------------------------------
+- V(clk): 0-2.5V, 20ns period (red)
+- V(d): 0-2.5V, 40ns period, starts at 15ns (cyan)
+- V(q): ~0.2V to ~0.8V swing (green)
+- V(qb): pulse transitions visible (blue)
